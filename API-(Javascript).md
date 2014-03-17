@@ -1,4 +1,3 @@
-
 ## MilkCocoa
 
 **parameters**
@@ -8,8 +7,11 @@ host, app id, callback
 **examples**
 
     var milkcocoa = new MilkCocoa('https://mlkcca.com', 'app id', function() {
-      
-    })
+      /* on connected */
+    });
+
+
+***
 
 ### dataStore
 
@@ -25,6 +27,8 @@ DataStore
 
     var ds = milkcocoa.dataStore('messages');
 
+***
+
 ### signUp
 
 **parameters**
@@ -34,6 +38,8 @@ email, password, option, callback
 **return**
 
 none
+
+***
 
 ### signIn
 
@@ -45,6 +51,8 @@ email, password, option, callback
 
 none
 
+***
+
 ### signOut
 
 **parameters**
@@ -54,6 +62,8 @@ callback
 **return**
 
 none
+
+***
 
 ### getCurrentUser
 
@@ -80,6 +90,13 @@ path
 
 DataStore
 
+**examples**
+
+    var roomDataStore = milkcocoa.dataStore('room');
+    var messageDataStore = ds.child('room id').child('messages');
+
+***
+
 ### push
 
 **parameters**
@@ -89,6 +106,12 @@ element, callback
 **return**
 
 none
+
+**examples**
+
+    ds.push({title : 'message title', content : 'message content'});
+
+***
 
 ### query
 
@@ -100,6 +123,16 @@ query
 
 Query
 
+**examples**
+
+    ds.query({}).done(function(datas) {
+      for(var i=0;i < datas.length;i++) {
+        console.log(datas[i]);
+      }
+    });
+
+***
+
 ### get
 
 **parameters**
@@ -109,6 +142,8 @@ callback
 **return**
 
 none
+
+***
 
 ### set
 
@@ -120,6 +155,8 @@ element, callback
 
 none
 
+***
+
 ### remove
 
 **parameters**
@@ -129,6 +166,8 @@ callback
 **return**
 
 none
+
+***
 
 ### send
 
@@ -140,6 +179,8 @@ element
 
 none
 
+***
+
 ### on
 
 **parameters**
@@ -149,6 +190,8 @@ event, callback
 **return**
 
 none
+
+***
 
 ### off
 
@@ -175,9 +218,9 @@ sort key
 
 Query
 
-### desort
+***
 
-### sort
+### desort
 
 **parameters**
 
@@ -186,6 +229,8 @@ sort key
 **return**
 
 Query
+
+***
 
 ### limit
 
@@ -197,6 +242,8 @@ limit
 
 Query
 
+***
+
 ### skip
 
 **parameters**
@@ -206,6 +253,8 @@ skip
 **return**
 
 Query
+
+***
 
 ### done
 
