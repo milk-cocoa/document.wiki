@@ -1,6 +1,15 @@
 
-
 ## MilkCocoa
+
+**parameters**
+
+host, app id, callback
+
+**examples**
+
+    var milkcocoa = new MilkCocoa('https://mlkcca.com', 'app id', function() {
+      
+    })
 
 ### dataStore
 
@@ -11,6 +20,10 @@ path
 **return**
 
 DataStore
+
+**example**
+
+    var ds = milkcocoa.dataStore('messages');
 
 ### signUp
 
