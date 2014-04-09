@@ -4,11 +4,11 @@
 
 まずコンテンツサーバからmilkcocoa.jsを読み込みましょう。以下をHTMLファイルのheadタグ内に書きます。
 
-    <script type='text/javascript' src='http://cdn.mlkcca.com/v2.1/milkcocoa.js'></script>
+    <script type='text/javascript' src='http://cdn.mlkcca.com/v1.0.0/milkcocoa.js'></script>
 
 milkcocoaとのコネクションを確立します。
 
-    var milkcocoa = new MilkCocoa('https://mlkcca.com', 'app id', function() {/*onconnected*/});
+    var milkcocoa = new MilkCocoa('https://mlkcca.com');
 
 
 ###データストアオブジェクトの取得しデータを書き込みましょう
