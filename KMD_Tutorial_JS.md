@@ -1,4 +1,4 @@
-##イントロダクション
+#イントロダクション
 今回チュートリアルとしてMilkcocoaを使って**ログイン機能をもったリアルタイムで動くチャットアプリケーション**を作ってみましょう。
 このチュートリアルを通してMilkcocoaの使い勝手の良さやスピードを実感できるでしょう。
 今回チュートリアルでは教材として[このファイル](link)を使います。これははcssやhtmlがかかれたチャットアプリケーションの雛形です。ここにあなた自身の手でのソースコードを書いてmilkcocoaの使い方を学びながらチャットアプリケーションを完成させてみましょう。
@@ -9,4 +9,25 @@
 1. Milkcocoaに[サインアップ](サインアップのWikiのURL)しましょう
 2. Milkcocoaにログインして[新しいアプリケーションを作りましょう](アプリケーションの作り方のwikiへのリンク)
 3. [ここ](linkたぶんgit)から、必要なファイルをクローンまたはダウンロードしてください。
-4. milkcocoa_tutorial/script/chat.jsを編集してチャットアプリケーションをつくっていきます。
+
+さて、今からmilkcocoa_tutorial/script/chat.jsを編集してチャットアプリケーションをつくっていきます。それでは始めましょう。
+
+#データの取得と更新
+MilkcocoaのデータはDataStoreというオブジェクトを介して操作されます。DataStoreオブジェクトはデータの操作から他人の操作の通知まで行い、あたかもそのオブジェクトが本物のデータストアのように扱うことが出来ます。今回はそのDataStoreオブジェクトを使いチャットアプリケーションの為に必要なデータの保存と取得の枠組みをつくります。
+
+##DataStoreオブジェクトを取得する
+Milkcocoaのインスタンスをつくります。
+
+```Javascript
+var milkcocoa = new MilkCocoa('https://app_id.mlkcca.com', 'app id', function() {/*onconnected*/});
+```
+'app_id'及び'app id'はmilkcocoaでアプリを登録した際にこちらから配信するIDです。
+
+このMilkcocoaインスタンスはDataStoreオブジェクトの取得や、ユーザーのログインやログアウトなどを管理するオブジェクトです。Milkcocoaオブジェクトの説明はのちのち行います。
+
+Milkcocoaオブジェクトからデータストアを取得します
+```Javascript
+var chatDataStore = milkcocoa.dataStore("chat");
+```
+
+DataStoreは入れ子構造にすることが出来ます。
