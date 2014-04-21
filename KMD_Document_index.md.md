@@ -42,9 +42,9 @@ document
 ## API Documentation
 ### API ドキュメント
 * Javascript
- -MilkCocoa
- -DataStore
- -Query
+   -MilkCocoa 
+   -DataStore
+   -Query
 * Android
 * iOS
 
