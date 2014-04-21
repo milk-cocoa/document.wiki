@@ -16,18 +16,23 @@
 MilkcocoaのデータはDataStoreというオブジェクトを介して操作されます。DataStoreオブジェクトはデータの操作から他人の操作の通知まで行い、あたかもそのオブジェクトが本物のデータストアのように扱うことが出来ます。今回はそのDataStoreオブジェクトを使いチャットアプリケーションの為に必要なデータの保存と取得の枠組みをつくります。
 
 ##DataStoreオブジェクトを取得する
-Milkcocoaのインスタンスをつくります。
 
+Milkcocoaのインスタンスをつくります。この際"app id"というものが必要で、これはmilkcocoaを使用するアプリケーションに割り振られる固有のidです。（もう少し説明入れます）
 ```Javascript
-var milkcocoa = new MilkCocoa('https://app_id.mlkcca.com', 'app id', function() {/*onconnected*/});
+var milkcocoa = new MilkCocoa('https://app_id.mlkcca.com', 'app_id', function() {/*onconnected*/});
+//'app_id'はmilkcocoaでアプリを登録した際にこちらから配信するIDです。
 ```
-'app_id'及び'app id'はmilkcocoaでアプリを登録した際にこちらから配信するIDです。
 
 このMilkcocoaインスタンスはDataStoreオブジェクトの取得や、ユーザーのログインやログアウトなどを管理するオブジェクトです。Milkcocoaオブジェクトの説明はのちのち行います。
 
-Milkcocoaオブジェクトからデータストアを取得します
+MilkcocoaオブジェクトからDataStoreオブジェクトを取得します
 ```Javascript
 var chatDataStore = milkcocoa.dataStore("chat");
+//milkcocoaからDataStoreを取得します
 ```
 
-DataStoreは入れ子構造にすることが出来ます。
+それでは記念すべき初めてのメッセージを呟きましょう。
+```Javascript
+
+```
+
