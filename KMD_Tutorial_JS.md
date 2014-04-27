@@ -12,23 +12,24 @@
 さて、今からmilkcocoa_tutorial/script/chat.jsを編集してチャットアプリケーションをつくっていきます。それでは始めましょう。
 
 #データの取得と更新
-MilkcocoaのデータはDataStoreというオブジェクトを介して操作されます。DataStoreオブジェクトはデータの操作から他人の操作の通知まで行い、あたかもそのオブジェクトが本物のデータストアのように扱うことが出来ます。今回はそのDataStoreオブジェクトを使いチャットアプリケーションの為に必要なデータの保存と取得の枠組みをつくります。
+MilkcocoaのデータはDataStoreというオブジェクトを介して操作されます。DataStoreオブジェクトはデータの操作から他人の操作の通知まで行い、あたかもそのオブジェクトが本物のデータストアのように扱うことが出来ます。このDataStoreオブジェクトを使いチャットアプリケーションの為に必要なデータの保存と取得の枠組みをつくっていきます。
 
 ###DataStoreオブジェクトを取得する
 
-Milkcocoaのインスタンスをつくります。この際"app id"というものが必要で、これはmilkcocoaを使用するアプリケーションに割り振られる固有のidです。（もう少し説明入れます）
+Milkcocoaのインスタンスをつくります。この際"app id"というものが必要で、これはmilkcocoaを使用するアプリケーションに割り振られる固有のidです。
 ```Javascript
 var milkcocoa = new MilkCocoa("https://app_id.mlkcca.com");
 //app_idはmilkcocoaでアプリを登録した際にこちらから配信するIDです。
 ```
 
-このMilkcocoaインスタンスはDataStoreオブジェクトの取得や、ユーザーのログインやログアウトなどを管理するオブジェクトです。Milkcocoaオブジェクトの説明はのちのち行います。
+このMilkcocoaインスタンスはDataStoreオブジェクトの取得や、ユーザーのログインやログアウトなどを管理するオブジェクトです。このインスタンスを作ることでmilkcocoaのサーバーとこのチャットアプリケーションの接続が確立されます。
 
-MilkcocoaオブジェクトからDataStoreオブジェクトを取得します
+MilkcocoaのインスタンスからDataStoreオブジェクトを取得します
 ```Javascript
 var chatDataStore = milkcocoa.dataStore("chat");
 //milkcocoaからDataStoreを取得します
 ```
+これで無事にDataStoreオブジェクトを取得することができました。これを使ってデータの送受信を行っていきましょう。
 
 ###チャットにメッセージを投稿する
 データを投稿するpostメソッドを実装します。
@@ -44,9 +45,9 @@ function post() {
 	});
 }
 ```
-データストアにデータをプッシュするにはdataStoreのAPIであるpush(object,callback)使います。
+データストアにデータをプッシュするにはdataStoreのAPIであるpush関数使います。
 
-データを送信するためのコーディングはたったのこれだけです！それでは記念すべき初めてのメッセージを呟くべく、ブラウザでindex.htmlを開いてみて、メッセージを早速投稿してみましょう。
+データを送信し、保存するためのコーディングはたったのこれだけです！それでは記念すべき初めてのメッセージを呟くべく、ブラウザでindex.htmlを開いてみて、メッセージを早速投稿してみましょう。
 
 ![post_test_on_browser](image_path/post_test_on_browser.pig)
 
