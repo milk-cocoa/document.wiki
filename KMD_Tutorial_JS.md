@@ -18,20 +18,32 @@ MilkcocoaのデータはDataStoreというオブジェクトを介して操作�
 
 Milkcocoaのインスタンスをつくります。この際"app id"というものが必要で、これはmilkcocoaを使用するアプリケーションに割り振られる固有のidです。（もう少し説明入れます）
 ```Javascript
-var milkcocoa = new MilkCocoa('https://app_id.mlkcca.com', 'app_id', function() {/*onconnected*/});
-//'app_id'はmilkcocoaでアプリを登録した際にこちらから配信するIDです。
+var milkcocoa = new MilkCocoa("https://app_id.mlkcca.com");
+//app_idはmilkcocoaでアプリを登録した際にこちらから配信するIDです。
 ```
 
 このMilkcocoaインスタンスはDataStoreオブジェクトの取得や、ユーザーのログインやログアウトなどを管理するオブジェクトです。Milkcocoaオブジェクトの説明はのちのち行います。
 
 MilkcocoaオブジェクトからDataStoreオブジェクトを取得します
 ```Javascript
-var chatDataStore = milkcocoa.dataStore("chat");
+var messageDataStore = milkcocoa.dataStore("message");
 //milkcocoaからDataStoreを取得します
 ```
 
-それでは記念すべき初めてのメッセージを呟きましょう。
+それでは記念すべき初めてのメッセージを呟くべく、post関数を実装していきます。
 ```Javascript
+function post() {
+	if($("#content").val() == "") return;
 
+	//"chat"データストアにメッセージをプッシュする
+	messageDataStore.push({
+		content : escapeHTML($("#content").val()),
+		date : new Date().getTime()
+	}, function(e) {
+		$("#content").val("");
+		//console.log("Message \"" + e.value.content + "\" is successfully pushed. The id is " + e.id + " and the path to this     data is " + e.path);
+	});
+}
 ```
-
+データストアにデータをプッシュするにはdataStoreオブジェクトのメンバ関数(?)であるpush(object,callback)使います。
+引数のobjectには任意のオブジェクトを入れることができ、callbackでは引数としてエラーやプッシュしたデータの情報などを受け取ることができます。（詳しくはAPIリファレンスを御覧ください）
