@@ -30,20 +30,51 @@ var messageDataStore = milkcocoa.dataStore("message");
 //milkcocoaからDataStoreを取得します
 ```
 
-それでは記念すべき初めてのメッセージを呟くべく、post関数を実装していきます。
+それでは記念すべき初めてのメッセージを呟くべく、postメソッドを実装していきます。
 ```Javascript
 function post() {
+	//メッセージが空だったらなにもしない
 	if($("#content").val() == "") return;
 
 	//"chat"データストアにメッセージをプッシュする
 	messageDataStore.push({
 		content : escapeHTML($("#content").val()),
 		date : new Date().getTime()
-	}, function(e) {
-		$("#content").val("");
-		//console.log("Message \"" + e.value.content + "\" is successfully pushed. The id is " + e.id + " and the path to this     data is " + e.path);
 	});
 }
 ```
 データストアにデータをプッシュするにはdataStoreオブジェクトのメンバ関数(?)であるpush(object,callback)使います。
-引数のobjectには任意のオブジェクトを入れることができ、callbackでは引数としてエラーやプッシュしたデータの情報などを受け取ることができます。（詳しくはAPIリファレンスを御覧ください）
+
+さてブラウザでindex.htmlを開いてみて、メッセージを打ち込んで早速投稿してみましょう。投稿ボタンかエンターキーでpostメソッドが呼ばれるようになっています。
+
+![post_test_on_browser](image_path/post_test_on_browser.pig)
+
+さてブラウザ上ではメッセージが反映されたようですが、データストアはどうなっているでしょうか？milkcocoaにログインしてアプリケーションの状況を見てみましょう。
+
+![post_test_on_milkcocoa](image_path/post_test_on_milkcocoa.png)
+
+ちゃんと投稿が反映されていますね！！
+
+さて、ブラウザで再度読み込みなおしてみるとわかると思いますが、今の状態では投稿したメッセージを取得することができていません。
+早速取得するメソッドを実装してみましょう！
+
+'''Javascript
+//4."message"データストアからメッセージを取ってくる
+chatDataStore.query({}).sort("date").done(function(data) {
+	for(var i=0;i < data.length;i++) {
+		renderMessage(data[i]);
+	}
+});
+'''
+データストアからのデータの取得はQueryオブジェクトを用いて行います。
+QueryオブジェクトはデータストアのAPIであるqueryで取得することができ、Queryオブジェクトを用いることで柔軟なデータの取得が可能になります。例えばデータの取得を30件までに抑えたいときはこう書くことができます
+'''Javascript
+chatDataStore.query({}).limit(30).done(callback_function);
+'''
+Queryオブジェクトのデータの条件を指定する関数はいずれも自身への参照を返すため、検索条件を好きなように追加することができます。
+'''Javascript
+var newQuery = chatDataStore.query({});
+newQuery.limit(30).skip("chocolate").skip("cake"); //このように好きなように条件を追加していくことができます。
+newQuery.sort("date"); //もちろん単体で呼ぶこともできます。
+newQuery.done(callback);//doneを呼ぶことでデータの取得を行います。
+'''
