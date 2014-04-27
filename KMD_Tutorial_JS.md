@@ -30,8 +30,8 @@ var messageDataStore = milkcocoa.dataStore("message");
 //milkcocoaからDataStoreを取得します
 ```
 
-###データストアにオブジェクトをプッシュする
-それでは記念すべき初めてのメッセージを呟くべく、postメソッドを実装していきます。
+###チャットを投稿する
+データを投稿するpostメソッドを実装します。
 ```Javascript
 function post() {
 	//メッセージが空だったらなにもしない
@@ -44,9 +44,9 @@ function post() {
 	});
 }
 ```
-データストアにデータをプッシュするにはdataStoreオブジェクトのメンバ関数(?)であるpush(object,callback)使います。
+データストアにデータをプッシュするにはdataStoreのAPIであるpush(object,callback)使います。
 
-さてブラウザでindex.htmlを開いてみて、メッセージを打ち込んで早速投稿してみましょう。投稿ボタンかエンターキーでpostメソッドが呼ばれるようになっています。
+データを送信するためのコーディングはたったのこれだけです！それでは記念すべき初めてのメッセージを呟くべく、ブラウザでindex.htmlを開いてみて、メッセージを早速投稿してみましょう。
 
 ![post_test_on_browser](image_path/post_test_on_browser.pig)
 
@@ -57,7 +57,7 @@ function post() {
 ちゃんと投稿が反映されていますね！！
 
 ###データストアからオブジェクトを取得する
-さて、ブラウザで再度読み込みなおしてみるとわかると思いますが、今の状態では投稿したメッセージを取得することができていません。
+チャットのページを再度読み込みなおしてみるとわかると思いますが、今の状態では投稿したメッセージを取得することができていません。
 早速取得するメソッドを実装してみましょう！
 
 ```Javascript
@@ -69,7 +69,7 @@ chatDataStore.query({}).sort("date").done(function(data) {
 });
 ```
 データストアからのデータの取得はQueryオブジェクトを用いて行います。
-QueryオブジェクトはデータストアのAPIであるqueryで取得することができ、Queryオブジェクトを用いることで柔軟なデータの取得が可能になります。例えばデータの取得を30件までに抑えたいときはこう書くことができます
+QueryオブジェクトはDataStoreのAPIであるquery関数で取得することができ、Queryオブジェクトを用いて柔軟なデータの取得行えます。例えば、今つくっているチャットアプリケーションのデータの取得を30件までに抑えたいときはこう書くことができます
 ```Javascript
 chatDataStore.query({}).limit(30).done(callback_function);
 ```
