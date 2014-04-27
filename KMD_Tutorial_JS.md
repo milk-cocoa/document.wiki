@@ -82,3 +82,5 @@ newQuery.limit(30).skip("chocolate").skip("cake"); //このように好きなよ
 newQuery.sort("date"); //もちろん単体で呼ぶこともできます。
 newQuery.done(callback);//doneを呼ぶことでデータの取得を行います。
 ```
+
+###リアルタイムで更新を反映する
