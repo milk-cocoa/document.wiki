@@ -16,7 +16,7 @@ MilkcocoaのデータはDataStoreというオブジェクトを介して操作�
 
 ###DataStoreオブジェクトを取得する
 
-Milkcocoaのインスタンスをつくります。この際"app id"というものが必要で、これはmilkcocoaを使用するアプリケーションに割り振られる固有のidです。*このインスタンスを作ることでmilkcocoaのサーバーとこのチャットアプリケーションの接続が確立されます。*
+Milkcocoaのインスタンスをつくります。この際"app id"というものが必要で、これはmilkcocoaを使用するアプリケーションに割り振られる固有のidです。**このインスタンスを作ることでmilkcocoaのサーバーとこのチャットアプリケーションの接続が確立されます。**
 ```Javascript
 var milkcocoa = new MilkCocoa("https://app_id.mlkcca.com");
 //app_idはmilkcocoaでアプリを登録した際にこちらから配信するIDです。
