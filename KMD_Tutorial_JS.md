@@ -82,8 +82,12 @@ newQuery.done(callback);//doneを呼ぶことでデータの取得を行いま�
 ```
 
 ###リアルタイムで更新を反映する
+
+リアルタイムで動かしてみる
 ```Javascript
-ds.on("push", function(e) {
-	renderMessage(e.value);
+chatDataStore.on("push", function(event) {
+	renderMessage(event.value);
+	//event.valueにプッシュされたデータが格納されています。
 });
 ```
+DataStoreには上のようにデータストアの変更に対してイベントリスナを登録することができます。この場合、DataStoreオブジェクトはチャットデータストアに行われるpushの監視を行っており、データストアが更新されるたびにrenderMessageを行いリアルタイムにチャットを更新しています。
