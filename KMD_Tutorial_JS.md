@@ -77,13 +77,12 @@ Queryオブジェクトのデータの条件を指定する関数はいずれも
 ```Javascript
 var newQuery = chatDataStore.query({});
 newQuery.limit(30).skip("chocolate").skip("cake"); //このように好きなように条件を追加していくことができます。
-newQuery.sort("date"); //もちろん単体で呼ぶこともできます。
+newQuery.sort("date"); //もちろん必要に応じて追加していくこともできます。
 newQuery.done(callback);//doneを呼ぶことでデータの取得を行います。
 ```
 
 ###リアルタイムで更新を反映する
-
-リアルタイムで動かしてみる
+さて、ここまででチャットアプリケーションに必要なデータの保存や取得の実装は殆ど終わりました。あとはチャットをリアルタイムに更新する機能を実装すればチャットアプリは完成です。
 ```Javascript
 chatDataStore.on("push", function(event) {
 	renderMessage(event.value);
