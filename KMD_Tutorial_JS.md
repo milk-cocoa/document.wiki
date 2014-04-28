@@ -1,4 +1,4 @@
-#milkcocoaをつかってチャットを作ろう！！
+#milkcocoaをつかってチャットを作ろう！
 今回チュートリアルとしてMilkcocoaを使って**ログイン機能をもったリアルタイムで動くチャットアプリケーション**を作ってみましょう。
 このチュートリアルを通してMilkcocoaの使い勝手の良さやスピードを実感できるでしょう。
 今回チュートリアルでは教材として[このファイル](link)を使います。これははcssやhtmlが書かれているチャットアプリケーションの雛形です。ここにあなた自身の手でのソースコードを書いてmilkcocoaの使い方を学びながらチャットアプリケーションを完成させてみましょう。
@@ -62,7 +62,7 @@ function post() {
 以下のコードを打ち込んでチャットアプリケーションを開いてみましょう。データが取得されるようになったのがわかりますね。
 ```Javascript
 //4."message"データストアからメッセージを取ってくる
-chatDataStore.query({}).sort("date").done(function(data) {
+chatDataStore.query({}).limit(30).sort("date").done(function(data) {
 	for(var i=0;i < data.length;i++) {
 		renderMessage(data[i]);
 	}
