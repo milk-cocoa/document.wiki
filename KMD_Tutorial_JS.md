@@ -82,3 +82,8 @@ newQuery.done(callback);//doneを呼ぶことでデータの取得を行いま�
 ```
 
 ###リアルタイムで更新を反映する
+```Javascript
+ds.on("push", function(e) {
+	renderMessage(e.value);
+});
+```
