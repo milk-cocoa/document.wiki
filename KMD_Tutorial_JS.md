@@ -62,6 +62,7 @@ function post() {
 chatDataStore.query({}).limit(30).sort("date").done(function(data) {
 	for(var i=0;i < data.length;i++) {
 		renderMessage(data[i]);
+		//renderMessageは{massage:内容,date:日付}が含まれるオブジェクトを渡すとdomに新しくメッセージを追加するメソッドです。
 	}
 });
 ```
@@ -79,7 +80,7 @@ newQuery.done(callback);//doneを呼ぶことでデータの取得を行いま�
 ```
 
 ###リアルタイムで更新を反映する
-さて、ここまででチャットアプリケーションに必要なデータの保存や取得の実装は殆ど終わりました。あとはチャットをリアルタイムに更新する機能を実装すればチャットアプリは完成です。
+さて、ここまででチャットアプリケーションに必要なデータの保存や取得の実装は殆ど終わりました。あとはチャットをリアルタイムに更新する機能を実装すればチャットアプリは完成です。早速実装してみましょう。
 ```Javascript
 chatDataStore.on("push", function(callback) {
 	renderMessage(event.value);
@@ -89,4 +90,4 @@ chatDataStore.on("push", function(callback) {
 DataStoreにはデータストアの変更に対してイベントリスナを登録することができます。この場合、DataStoreオブジェクトはチャットデータストアに行われるpushの監視を行っており、データストアが更新されるたびにrenderMessageを行いリアルタイムにチャットを更新しています。
 
 ##完成!!
-
+お疲れ様です。これでチャットアプリケーションは完成です。
