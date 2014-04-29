@@ -3,15 +3,11 @@
 **parameters**
 
 host, app id, callback
-
-**examples**
-
+```Javascript
     var milkcocoa = new MilkCocoa('https://mlkcca.com', 'app id', function() {
       /* on connected */
     });
-
-
-***
+```
 
 ### dataStore
 
@@ -25,7 +21,9 @@ DataStore
 
 **example**
 
+```Javascript
     var ds = milkcocoa.dataStore('messages');
+```
 
 ***
 
@@ -91,10 +89,10 @@ path
 DataStore
 
 **examples**
-
+```Javascript
     var roomDataStore = milkcocoa.dataStore('room');
     var messageDataStore = ds.child('room id').child('messages');
-
+```
 ***
 
 ### push
@@ -108,9 +106,9 @@ element, callback
 none
 
 **examples**
-
+```Javascript
     ds.push({title : 'message title', content : 'message content'});
-
+```
 ***
 
 ### query
@@ -124,13 +122,13 @@ query
 Query
 
 **examples**
-
+```Javascript
     ds.query({}).done(function(datas) {
       for(var i=0;i < datas.length;i++) {
         console.log(datas[i]);
       }
     });
-
+```
 ***
 
 ### get
