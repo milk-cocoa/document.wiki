@@ -1,5 +1,6 @@
 ## MilkCocoa
 MilkCocoaのインスタンスを作ることで、コネクションを確立することができます。
+
 **parameters**
 
 host, app id, callback
@@ -28,11 +29,6 @@ DataStore
     var chatDataStore = milkcocoa.dataStore("chat");
     var messageDataStore = chatDataStore.child("message");
     //このようもアクセスできます。
-```
-
-
-```Javascript
-    var ds = milkcocoa.dataStore('messages');
 ```
 
 ***
