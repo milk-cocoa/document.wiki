@@ -1,5 +1,5 @@
 ## MilkCocoa
-
+MilkCocoaのインスタンスを作ることで、コネクションを確立することができます。
 **parameters**
 
 host, app id, callback
@@ -7,10 +7,12 @@ host, app id, callback
     var milkcocoa = new MilkCocoa('https://mlkcca.com', 'app id', function() {
       /* on connected */
     });
+    //app id　はURLに含めることで第2引数を省くことができます。
+    var milkcocoa = new MilkCocoa('https://app_id.mlkcocoa.com);
 ```
 
 ### dataStore
-
+DataStoreオブジェクトを取得します。データストアへのpathを指定して必要なデータストアを作成、操作することができます。
 **parameters**
 
 path
@@ -20,6 +22,14 @@ path
 DataStore
 
 **example**
+```Javascript
+    var messageDataStore = milkcocoa.dataStore("chat/message");
+    //"chat/message"を扱うデータストアを作ります。
+　　 var chatDataStore = milkcocoa.dataStore("chat");
+    var messageDataStore = chatDataStore.child("message");
+    //このようもアクセスできます。
+```
+
 
 ```Javascript
     var ds = milkcocoa.dataStore('messages');
@@ -79,7 +89,7 @@ none
 ## DataStore
 
 ### child
-
+子のDataStoreを取得するメソッドです。
 **parameters**
 
 path
@@ -96,7 +106,9 @@ DataStore
 ***
 
 ### push
-
+データストアにデータを保存するメソッドです。オブジェクトをそのままデータとして保存することができます。
+**注意**
+保存するオブジェクトにidという名前のプロパティを含めることはできません。
 **parameters**
 
 element, callback
@@ -107,12 +119,24 @@ none
 
 **examples**
 ```Javascript
-    ds.push({title : 'message title', content : 'message content'});
+    var newData = { 
+        title : "hello",
+        content : "Let's Drink milk cocoa:)",
+    }
+    chatDataStore.push(newData);
+    
+    newData = { 
+        title : "milkcocoa!",
+        content : "Why not:D",
+        id : 1 //idというプロパティはデータベース用に予約されており、使用するとエラーになります。
+    }
+    chatDataStore.push(data);
+    　　 
 ```
 ***
 
 ### query
-
+データストアからデータを取得るためのQueryオブジェクトを取得するメソッドです。
 **parameters**
 
 query
@@ -123,6 +147,7 @@ Query
 
 **examples**
 ```Javascript
+    dataStore.
     ds.query({}).done(function(datas) {
       for(var i=0;i < datas.length;i++) {
         console.log(datas[i]);
