@@ -25,7 +25,7 @@ DataStore
 ```Javascript
     var messageDataStore = milkcocoa.dataStore("chat/message");
     //"chat/message"を扱うデータストアを作ります。
-　　 var chatDataStore = milkcocoa.dataStore("chat");
+    var chatDataStore = milkcocoa.dataStore("chat");
     var messageDataStore = chatDataStore.child("message");
     //このようもアクセスできます。
 ```
