@@ -127,7 +127,6 @@ none
         id : 1 //idというプロパティはデータベース用に予約されており、使用するとエラーになります。
     }
     chatDataStore.push(data);
-    　　 
 ```
 ***
 
@@ -143,12 +142,10 @@ Query
 
 **examples**
 ```Javascript
-    dataStore.
-    ds.query({}).done(function(datas) {
-      for(var i=0;i < datas.length;i++) {
-        console.log(datas[i]);
-      }
-    });
+    var query = chatDataStore.query({});
+    query.sort()
+    query.done(callback);
+    
 ```
 ***
 
