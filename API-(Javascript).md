@@ -2,7 +2,7 @@
 
 メソッド一覧
 
-| Left align | Right a lign |
+| メソッド    | 詳細         |
 |:-----------|------------:|
 | This       |        This |
 | column     |      column |
