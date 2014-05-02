@@ -4,13 +4,13 @@
 
 |           |                   |
 |:------------------|----------------------:|
-| new Milkcocoa()   |  |
+| new Milkcocoa()   |新しくMilkCocoaのインスタンスを作るとともに、データストアへの接続を確立します。 |
 | auth()|           |  |
-| addAccount()      |  |
-| dataStore()       |  |
-| getCurrentUser()  |  | 
-| login()           |  |
-| logout()          |  |
+| addAccount()      |新しいログインアカウントを作成します。  |
+| dataStore()       |データストアとの通信を行うDataStoreオブジェクトを取得します。  |
+| getCurrentUser()  |現在ログインしているユーザの情報を取得します。 | 
+| login()           |ログインの処理を行います。  |
+| logout()          |ログアウトの処理を行います。  |
 
 ***
 ### new MilkCocoa()
