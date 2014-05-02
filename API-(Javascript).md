@@ -1,6 +1,6 @@
 ##MilkCocoa
 
-| Left align | Right align |
+メソッド一覧
 |:-----------|------------:|
 | This       |        This |
 | column     |      column |
@@ -9,6 +9,7 @@
 | left       |       right | 
 | aligned    |     aligned |
 
+***
 ### new MilkCocoa()
 MilkCocoaのインスタンスを作ることで、コネクションを確立することができます。
 ####引数
