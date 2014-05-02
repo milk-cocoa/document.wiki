@@ -1,6 +1,7 @@
 ##MilkCocoa
 
 メソッド一覧
+|メソッド|詳細|
 |:-----------|------------:|
 | This       |        This |
 | column     |      column |
