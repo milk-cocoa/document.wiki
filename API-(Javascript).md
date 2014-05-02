@@ -2,14 +2,15 @@
 
 メソッド一覧
 
-| メソッド    | 詳細         |
-|:-----------|------------:|
-| This       |        This |
-| column     |      column |
-| will       |        will |
-| be         |          be |
-| left       |       right | 
-| aligned    |     aligned |
+|           |                   |
+|:------------------|----------------------:|
+| new Milkcocoa()   |  |
+| auth()|           |  |
+| addAccount()      |  |
+| dataStore()       |  |
+| getCurrentUser()  |  | 
+| login()           |  |
+| logout()          |  |
 
 ***
 ### new MilkCocoa()
