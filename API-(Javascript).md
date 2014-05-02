@@ -24,40 +24,47 @@ MilkCocoaのインスタンスを作ることで、コネクションを確立�
 >######host
 >MilkCocoaのホストしているURLをStrigとして渡します。URLはhttps://app-id.mlkcca.com でありapp-idはそれぞれのアプリに固有のIDであり、アプリケーションの作成の時に取得できます。
 >######callback(任意)
->---
 >callback関数を設定することができます。callbackの引数は
 
-###戻り値
+####戻り値
 正しいAppIDを渡した場合、戻り値としてホストとの通信が確立しているMilkCocoaのインスタンスを取得することができます。このインスタンスを使ってデータストアとの通信やログイン機能を使うことができます。
 
-###使い方
+####使い方
 ```Javascript
     var milkcocoa = new MilkCocoa('https://app-id.mlkcocoa.com);
 ```
-
 ***
+
+
 ### dataStore
-DataStoreオブジェクトを取得します。データストアへのpathを指定して必要なデータストアを作成、操作することができます。
-**parameters**
+DataStoreオブジェクトを取得します。このDataStoreオブジェクトを介してデータストアを操作することができます。
+####引数
+>#####dataStore(path)
+>---
+>######path
+>データストアへのパスを指定できます。/を用いてrootのデータストアから相対的にデータストアを指定することができます。現時点では存在していないパスへのデータストアオブジェクトも作成が可能であり、データストアにデータを保存することでそのデータストアへのパスが作成されます。
 
-path
+####戻り値
+>指定したパスへのDataStoreオブジェクトを返します。
 
-**return**
-
-DataStore
-
-**example**
+**使い方**
 ```Javascript
-    var messageDataStore = milkcocoa.dataStore("chat/message");
     //"chat/message"を扱うデータストアを作ります。
-    var chatDataStore = milkcocoa.dataStore("chat");
-    var messageDataStore = chatDataStore.child("message");
-    //このようもアクセスできます。
+    var messageDataStore = milkcocoa.dataStore("chat/message");
+    
+    //rootへのパスはこのように取得することができます
+    var root = milkcocoa.dataStore("/");
+    var root2 = milkcocoa.dataStore("");
+    var this_should_be_true = root.getPath() == root2.getPath(); //"/"と""どちらでもrootへのアクセスが可能です。
+    
+    var messageDataStore = root.child("chat").child("message");
+    //DataStoreのchildを使用することで、chat/Messageへこのようにアクセスすることもできます。
 ```
 
 ***
 
-### signUp
+### addAccount
+アプリケーションで使うログインアカウントを新しく作成することができます。アカウントはそれぞれ24文字のハッシュ値をidとして持ちます。
 
 **parameters**
 
