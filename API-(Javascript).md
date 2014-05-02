@@ -57,8 +57,8 @@ DataStoreオブジェクトを取得します。このDataStoreオブジェク�
     var root2 = milkcocoa.dataStore("");
     var this_should_be_true = root.getPath() == root2.getPath(); //"/"と""どちらでもrootへのアクセスが可能です。
     
-    var messageDataStore = root.child("chat").child("message");
     //DataStoreのchildを使用することで、chat/Messageへこのようにアクセスすることもできます。
+    var messageDataStore = root.child("chat").child("message");
 ```
 
 ***
