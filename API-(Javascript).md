@@ -2,7 +2,7 @@
 
 メソッド一覧
 
-
+| Left align | Right align |
 |:-----------|------------:|
 | This       |        This |
 | column     |      column |
@@ -301,4 +301,3 @@ callback
 **return**
 
 none
-
