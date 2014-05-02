@@ -22,7 +22,7 @@ MilkCocoaのインスタンスを作ることで、コネクションを確立�
 >#####new MilkCocoa(host,callback)
 >---
 >######host
->MilkCocoaのホストしているURLをStrigとして渡します。URLはhttps://app-id.mlkcca.com でありapp-idはそれぞれのアプリに固有のIDであり、アプリケーションの作成の時に取得できます。
+>MilkCocoaのデータストアのホストへのURLをStrigとして渡します。ホストサーバーへのURLはhttps://app-id.mlkcca.com となっており、app-idはそれぞれのアプリに固有のIDで、アプリケーションの作成の時に取得できます。app_idの取得やサインアップに関してはgetting startedを御覧ください。
 >######callback(任意)
 >callback関数を設定することができます。callbackの引数は
 
