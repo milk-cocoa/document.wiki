@@ -1,9 +1,22 @@
-## MilkCocoa
+##MilkCocoa
+
+| Left align | Right align |
+|:-----------|------------:|
+| This       |        This |
+| column     |      column |
+| will       |        will |
+| be         |          be |
+| left       |       right | 
+| aligned    |     aligned |
+
+### new MilkCocoa()
 MilkCocoaのインスタンスを作ることで、コネクションを確立することができます。
-
-**parameters**
-
+####引数
 host, app id, callback
+
+###戻り値
+
+###使い方
 ```Javascript
     var milkcocoa = new MilkCocoa('https://mlkcca.com', 'app id', function() {
       /* on connected */
@@ -12,6 +25,7 @@ host, app id, callback
     var milkcocoa = new MilkCocoa('https://app_id.mlkcocoa.com);
 ```
 
+***
 ### dataStore
 DataStoreオブジェクトを取得します。データストアへのpathを指定して必要なデータストアを作成、操作することができます。
 **parameters**
@@ -142,11 +156,14 @@ Query
 
 **examples**
 ```Javascript
+    //Queryオブジェクトはデータの取得の為につかいます。
     var query = chatDataStore.query({});
     query.sort()
-    query.done(callback);
-    
+    query.done(callback);    
+    //このように一行で書くこともできます。
+    chatDataStore.query({}).limit(10).done(callback);
 ```
+Queryの使用法は[Query](Queru)を御覧ください。
 ***
 
 ### get
@@ -281,5 +298,4 @@ callback
 **return**
 
 none
-
 
