@@ -1,6 +1,6 @@
 ##MilkCocoa
 MilkCocoaはMilkCocoaを使用するに当たって不可欠なオブジェクトですが、このオブジェクトで直接データのやり取りは行いません。
-MilkCocoaオブジェクトは、ユーザーのログイン機能やデータとのやりとりをするDataStoreオブジェクトの発行等アプリのマネージャーのように働きます。
+MilkCocoaオブジェクトは、コネクションの確立、ユーザーのログイン機能やデータとのやりとりをするDataStoreオブジェクトの発行等アプリのマネージャーのように働きます。
 
 ###メソッド一覧
 
@@ -17,25 +17,22 @@ MilkCocoaオブジェクトは、ユーザーのログイン機能やデータ�
 
 ***
 ### new MilkCocoa()
-MilkCocoaのインスタンスを作ることで、コネクションを確立することができます。
+MilkCocoaのインスタンスを作ることで、コネクションを確立することができます。DataStoreの取得やログイン機能等もこのインスタンスを通して行います。
 ####引数
 >#####new MilkCocoa(host,callback)
 >---
 >######host
 >MilkCocoaのホストしているURLをStrigとして渡します。URLはhttps://app-id.mlkcca.com でありapp-idはそれぞれのアプリに固有のIDであり、アプリケーションの作成の時に取得できます。
->######callback
+>######callback(任意)
 >---
->callback
+>callback関数を設定することができます。callbackの引数は
 
 ###戻り値
+正しいAppIDを渡した場合、戻り値としてホストとの通信が確立しているMilkCocoaのインスタンスを取得することができます。このインスタンスを使ってデータストアとの通信やログイン機能を使うことができます。
 
 ###使い方
 ```Javascript
-    var milkcocoa = new MilkCocoa('https://mlkcca.com', 'app id', function() {
-      /* on connected */
-    });
-    //app id　はURLに含めることで第2引数を省くことができます。
-    var milkcocoa = new MilkCocoa('https://app_id.mlkcocoa.com);
+    var milkcocoa = new MilkCocoa('https://app-id.mlkcocoa.com);
 ```
 
 ***
