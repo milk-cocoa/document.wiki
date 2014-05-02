@@ -1,7 +1,8 @@
 ##MilkCocoa
 
 メソッド一覧
-| Left align | Ri          |
+
+
 |:-----------|------------:|
 | This       |        This |
 | column     |      column |
