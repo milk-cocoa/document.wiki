@@ -36,7 +36,7 @@ MilkCocoaのインスタンスを作ることで、コネクションを確立�
 ***
 
 
-### dataStore
+### dataStore()
 DataStoreオブジェクトを取得します。このDataStoreオブジェクトを介してデータストアを操作することができます。
 ####引数
 >#####dataStore(path)
