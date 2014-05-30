@@ -281,7 +281,7 @@ none
 
 **parameters**
 
-sort key
+key, mode("asc"|"desc")
 
 **return**
 
@@ -289,17 +289,6 @@ Query
 
 ***
 
-### desort
-
-**parameters**
-
-sort key
-
-**return**
-
-Query
-
-***
 
 ### limit
 
