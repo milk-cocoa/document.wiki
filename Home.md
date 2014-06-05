@@ -3,20 +3,30 @@ document
 
 milkcocoaのドキュメント
 
-### Web
+###Get Started
 
-[Tutorial](https://github.com/milk-cocoa/document/wiki/Tutorial-(Web))
+* [Web](https://github.com/milk-cocoa/document/wiki/Tutorial-(Web))
+* [Android](https://github.com/milk-cocoa/document/wiki/Tutorial-(Android))
+* iOS
 
-[API](https://github.com/milk-cocoa/document/wiki/API-(Javascript))
+###管理画面
 
-### Android
+* 概要
+* データストア
+* アカウント
+* セキュリティ
+* 設定
 
-[Tutorial](https://github.com/milk-cocoa/document/wiki/Tutorial-(Android))
+###データストア
 
-[API](https://github.com/milk-cocoa/document/wiki/API-(Android))
-
-### Security
-
-[Account](https://github.com/milk-cocoa/document/wiki/Security---Account)
-
+###セキュリティルール
 [Rule Script](https://github.com/milk-cocoa/document/wiki/Security---Rule-Script)
+
+###APIリファレンス
+
+* [JavaScript](https://github.com/milk-cocoa/document/wiki/API-(Javascript))
+* [Android](https://github.com/milk-cocoa/document/wiki/API-(Android))
+* iOS
+
+
+
