@@ -23,15 +23,19 @@ MilkCocoaのインスタンスを作ることで、コネクションを確立�
 >#####new MilkCocoa(host,callback)
 >######host
 >MilkCocoaのデータストアのホストへのURLをStrigとして渡します。ホストサーバーへのURLはhttps://app-id.mlkcca.com となっており、app-idはそれぞれのアプリに固有のIDで、アプリケーションの作成の時に取得できます。app_idの取得やサインアップに関してはgetting startedを御覧ください。
->######callback(任意)
->callback関数を設定することができます。callbackの引数は
+>######callback
+>任意でcallback関数を設定することができます。接続が確立されたときに呼ばれます。
 
 ####戻り値
 正しいAppIDを渡した場合、戻り値としてホストとの通信が確立しているMilkCocoaのインスタンスを取得することができます。このインスタンスを使ってデータストアとの通信やログイン機能を使うことができます。
 
 ####使い方
 ```Javascript
-var milkcocoa = new MilkCocoa('https://app-id.mlkcocoa.com');
+var milkcocoa
+milkcocoa = new MilkCocoa('https://app-id.mlkcocoa.com');
+milkcocoa = new MilkCocoa('https://app-id.mlkcocoa.com',function(){
+	start.your.app();
+});
 ```
 ***
 
@@ -74,6 +78,11 @@ var milkcocoa = new MilkCocoa('https://app-id.mlkcocoa.com');
 
 #### 使い方
 ```javascript
+var email = "mail@example.jp"
+var password = "mybirthday"
+
+milkcocoa.addAccount(email, password);
+milkcocoa.login(mail, password);
 
 ```
 ***
