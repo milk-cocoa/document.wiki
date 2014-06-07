@@ -33,6 +33,8 @@ MilkCocoaのインスタンスを作ることで、コネクションを確立�
 ```Javascript
 var milkcocoa
 milkcocoa = new MilkCocoa('https://app-id.mlkcocoa.com');
+
+//このようにコールバックを指定することが出来ます。
 milkcocoa = new MilkCocoa('https://app-id.mlkcocoa.com',function(){
 	start.your.app();
 });
@@ -118,6 +120,11 @@ milkcocoa.login(mail, password);
 #### 使い方
 ```javascript
 
+var my_id;
+milkcocoa.anonymouse(function(data){
+	my_id = data.id;	
+});
+
 ```
 ***
 
@@ -135,7 +142,7 @@ DataStoreオブジェクトを取得します。このDataStoreオブジェク�
 
 ####使い方
 ```Javascript
-```Javascript
+
 //"chat/message"を扱うデータストアを作ります。
 var messageDataStore = milkcocoa.dataStore("chat/message");
 
@@ -180,6 +187,12 @@ var messageDataStore = root.child("chat").child("message");
 #### 使い方
 ```javascript
 
+var id;
+
+milkcocoa.getCurrentUser(function(data){
+	id = data.id;	
+});
+
 ```
 ***
 
@@ -216,6 +229,19 @@ var messageDataStore = root.child("chat").child("message");
 
 #### 使い方
 ```javascript
+
+var loginData = new Object();
+
+milkcocoa.login(function(err,data){
+	if(err === 1){
+		console.log('Emailの形式が無効です。');
+	}else(err === 2){
+		console.log('登録されていないEmailか、無効なパスワードです。');
+	}else{
+		loginData.id = data.id;	
+		loginData.option = data.option;	
+	}
+});
 
 ```
 ***
@@ -254,6 +280,14 @@ var messageDataStore = root.child("chat").child("message");
 
 #### 使い方
 ```javascript
+
+//匿名ユーザーとしてログインしているところを...
+milkcocoa.anonymous();
+milkcocoa.logout();
+
+//他の正規ユーザーでログインしなおします。
+milkcocoa.login(email, password);
+milkcocoa.logout();
 
 ```
 ***
@@ -308,25 +342,41 @@ var messageDataStore = root.child("users");
 var newUser = getNewUser();
 messageDataStore.child(newUser.name).set({email : newUser.email, sex : newUser.sex});
 //この操作では、ユーザー名をidとして/usersのデータストアに追加しています。
+//child()を使用してパスを指定しています。
 //set()の詳しい挙動はDataStoreのメソッドのリファレンスを御覧ください。
 ```
 ***
 
 
 ### get()
-子のdatastoreを取得するメソッドできます。もし指定した子が存在しない場合は子が自動で生成され、その子のdatastoreオブジェクトを取得することができます。
-また応用的な手法ですがsetメソッドと組み合わせてidを自分で指定する事もできます。
+データストアにあるデータを取得するオブジェクトです。
 
 #### 引数
->##### get(id)
->###### id
->データストアのidを指定します。
+>##### get(callback)
+>###### callback(data) 
+>>###### data
+>>データストアにあるデータをプロパティにもつオブジェクトを返します。ただし、それに加え以下のプロパティが付属します。
+>>
+>>| タイプ  | 概要                                        |
+>>|:--------|:--------------------------------------------|
+>>|path     |エラーが生じた場合文字列が設定されます|
+>>|id       |pushされたデータストアのid|
+>
 
 #### 戻り値
 >指定したidのデータをオブジェクト形式で返します。
 
 #### 使い方
 ```javascript
+
+var user_data = new Object();
+var user_name = "example_tarou"
+
+//"users/basicData/example_tarou"というデータスアにあるユーザのデータを取得している例です。
+milkcocoa.dataStore("users/basicDatat/" + user_name ).get(function(data){
+	user_data.profile = data.profile;
+	user_data.status = data.status;
+});
 
 ```
 ***
@@ -343,6 +393,8 @@ messageDataStore.child(newUser.name).set({email : newUser.email, sex : newUser.s
 
 #### 使い方
 ```javascript
+
+var path = dataStore.getPath();
 
 ```
 ***
@@ -366,6 +418,8 @@ detaStoreに登録されたイベントを解除します。
 
 ### on()
 データストアにイベントを登録するメソッドです。
+子のデータストアに関する変更に関してもイベントを監視できます。
+しかしrootは例外でルートのイベントを監視した際はルートに関する変更にのみ通知を行います。
 
 #### 引数
 >##### on(event, callback)
@@ -416,6 +470,24 @@ detaStoreに登録されたイベントを解除します。
 #### 使い方
 ```javascript
 
+dataStore.on("push", function(data){
+	addNewData(data.value, data.id);	
+});
+
+dataStore.on("set", function(data){
+	updateData(data.id);	
+});
+
+dataStore.on("remove", function(data){
+	removeData(data.id);	
+});
+
+//自分自身によるデータのプッシュ等もコールバックが呼ばれます。
+dataStore.child("hoge").push(someData);
+
+//またこのように子に対するpushも監視の対象でコールバックが実行されます。
+dataStore.child("hoge").push(someData);
+
 ```
 ***
 
@@ -431,6 +503,11 @@ detaStoreに登録されたイベントを解除します。
 
 #### 使い方
 ```javascript
+
+//このように親にイベント監視を行われることも出来ます。
+dataStore.parent().on("push",function(data){
+	addNewData(data.value, data.id);	
+});
 
 ```
 ***
@@ -479,6 +556,26 @@ chatDataStore.push(data);
 #### 使い方
 ```javascript
 
+
+var dataStore = milkcocoa('chatData/messages');
+var query = dataStore.query();
+//このように取得したオブジェクトを用いてデータの取得を行います。
+query.limit(30);
+query.done(function(data){
+	makeList(data);		
+});
+
+//上記のデータの取得はメソッドチェーンを使用することでより簡潔に書くことが出来ます。
+milkcocoa.dataStore('chatData/messages').query().limit(30).done(function(data){ makeList(data);});
+
+//オブジェクトを用いて検索条件を指定することもできます。
+//この例だとuserのstatusというプロパティで取得の条件を指定しています。
+var basic_user;
+var premium_user;
+
+milkcocoa.dataStore('user').query({status:basic}).done(function(data){basic_user = data;});
+milkcocoa.dataStore('user').query({status:premium}).done(function(data){premium_user = data;});
+
 ```
 ***
 
@@ -496,6 +593,13 @@ chatDataStore.push(data);
 #### 使い方
 ```javascript
 
+//データストアのデータをすべて削除するメソッドです。
+dataStore.query().done(function(data){
+	data.forEach(function(value){
+		dataStore.remove(value.id);
+	});
+});
+
 ```
 ***
 
@@ -512,24 +616,39 @@ chatDataStore.push(data);
 #### 使い方
 ```javascript
 
+//rootへのデータストアには以下のどちらの方法でもアクセスできます。
+var root = milkcocoa.dataStore('/');
+root = anyDataStore.root();
+
 ```
 ***
 
 
 ### set()
 データストアのデータを編集、追加するメソッドです。
+応用的な使用方法として独自のidを使用するpushのかわりとして使うことが出来ます。
 
 #### 引数
->##### set(id)
->###### id 
->編集、追加するデータのidを指定します。
->応用的な使用方法として独自のidを使用するpushのかわりとして使うことが出来ます。
+>##### set(data)
+>###### data 
+>編集、追加するデータを引数として渡します。
 
 #### 戻り値
 >
 
 #### 使い方
 ```javascript
+
+//データの変更の例です。
+var newMessage = 'hey jon!';
+dataStore.query().limit(1).done(function(data){
+	var id = data[0];	
+	dataStore.child(id).set({message:newMessage});
+});
+
+//独自idをもったデータの追加の例です。
+var myID = 'hogehoge';
+dataStore.child(myID).set(newData);
 
 ```
 ***
@@ -550,6 +669,15 @@ chatDataStore.push(data);
 
 #### 使い方
 ```javascript
+
+currentPosition = {
+	x:getX(),
+	y:getY()
+};
+
+//現在dataStoreのsendイベントを監視しているユーザにデータを送ることが出来ます。
+//ただし、データストにデータは保存されません。
+dataStore.send(currentPosition);
 
 ```
 ***
@@ -577,13 +705,17 @@ Queryオブジェクトを発行したDataStore以下にあるidをもつデー�
 #### 引数
 >##### desort(attribute)
 >###### attribute 
->
+>ソートに使用するプロパティをstringで指定します。
 
 #### 戻り値
 >条件が追加されたQueryオブジェクトを返します。
 
 #### 使い方
 ```javascript
+
+var nameList;
+//名前を昇順で取得しています。
+dataStore.child('users').query().desort('name').done(function(data){nameList = data});
 
 ```
 ***
@@ -605,6 +737,9 @@ Queryオブジェクトを発行したDataStore以下にあるidをもつデー�
 #### 使い方
 ```javascript
 
+//データが取得された際にdoneのコールバックが呼ばれます。
+dataStore.query().done(function(data){ makeList(data);});
+
 ```
 ***
 
@@ -622,6 +757,9 @@ Queryオブジェクトを発行したDataStore以下にあるidをもつデー�
 #### 使い方
 ```javascript
 
+milkcocoa.dataStore('message').query().limit(30).done(function(data){ makeList(data);});
+//最新30件のメッセージを取得します。
+
 ```
 ***
 
@@ -630,15 +768,19 @@ Queryオブジェクトを発行したDataStore以下にあるidをもつデー�
 指定した条件を元にデータを読み飛ばす条件を追加するメソッドです。
 
 #### 引数
->##### skip(condition)
->###### condition 
->スキップする条件を配列で追加します。
+>##### skip(index)
+>###### index 
+>スキップする要素の番号を指定します。
 
 #### 戻り値
 >条件が追加されたQueryオブジェクトを返します。
 
 #### 使い方
 ```javascript
+var mydata;
+milkcocoa.dataStore('user').query().skip(1).done(function(data){ mydata = data;});
+//最初の要素を読み飛ばします。
+
 
 ```
 ***
@@ -656,6 +798,10 @@ Queryオブジェクトを発行したDataStore以下にあるidをもつデー�
 
 #### 使い方
 ```javascript
+
+var nameList;
+//名前を降順で取得しています。
+dataStore.child('users').query().desort('name').done(function(data){nameList = data});
 
 ```
 ***
