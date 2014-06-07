@@ -196,7 +196,7 @@ var user_data;
 milkcocoa.getCurrentUser(function(data){
 	id = data.id;	
 	milkcocoa.dataStore('users').query({ user_id:id }).done(function(data){user_data = data.user_data;});
-	//'users'の中からuser_dataがユーザーidであるデータスアを取得しています。
+	//'users'の中からuser_idがログイン中のユーザーidと一致するデータを取得しています。
 });
 
 
@@ -280,7 +280,7 @@ milkcocoa.login(function(err,data){
 milkcocoa.anonymous();
 milkcocoa.logout();
 
-//ログアウトを行い他の正規ユーザーでログインしなおします。
+//ログアウトを行い正規ユーザーでログインしなおします。
 milkcocoa.login(email, password);
 milkcocoa.logout();
 
@@ -331,7 +331,7 @@ var root = milkcocoa.dataStore('/')
 //以下の３つのオブジェクトは同じデータストアへのアクセスを行っています。
 var messageDataStore1 = root.child("chat/message");
 var messageDataStore2 = root.child("chat").child("message");
-var messageDataStore3 = milkcocoa("chat/message"); 
+var messageDataStore3 = milkcocoa.dataStore("chat/message"); 
 
 //応用ですが、childで指定したパスに対してsetを使用することで独自のidをもったデータを保存することができます。
 var messageDataStore = root.child("users"); 
@@ -339,7 +339,7 @@ var newUser = getNewUser();
 messageDataStore.child(newUser.name).set({email : newUser.email, sex : newUser.sex});
 //この操作では、ユーザー名をidとして/usersのデータストアに追加しています。
 //child()を使用してパスを指定しています。
-//set()の詳しい挙動はDataStoreのメソッドのリファレンスを御覧ください。
+//set()の詳しい挙動はDataStoreのsetメソッドのリファレンスを御覧ください。
 ```
 ***
 
@@ -554,7 +554,7 @@ chatDataStore.push(data);
 #### 引数
 >##### query(condition)
 >###### condition 
->検索条件をオブジェクトを用いて設定することができます。
+>取得するデータの条件をオブジェクトを用いて設定することができます。
 
 #### 戻り値
 >データの取得を行えるQueryオブジェクトを返します。Queryオブジェクトに関してはこちらを御覧ください。
@@ -632,7 +632,7 @@ root = anyDataStore.root();
 
 ### set()
 データストアのデータを編集、追加するメソッドです。
-応用的な使用方法として独自のidを使用するpushのかわりとして使うことが出来ます。
+応用的な使用方法として独自のidを使用したデータストアを作成することが出来ます。
 
 #### 引数
 >##### set(data)
@@ -680,7 +680,7 @@ currentPosition = {
 };
 
 //現在dataStoreのsendイベントを監視しているユーザにデータを送ることが出来ます。
-//ただし、データストにデータは保存されません。
+//ただし、データストアにデータは保存されません。
 dataStore.send(currentPosition);
 
 ```
