@@ -1,5 +1,5 @@
 ##MilkCocoa
-MilkCocoaはMilkCocoaを使用するに当たって不可欠なオブジェクトですが、このオブジェクトで直接データのやり取りは行いません。
+MilkCocoaはMilkCocoaを使用するに当たって不可欠なオブジェクトです。
 MilkCocoaオブジェクトは、コネクションの確立、ユーザーのログイン機能やデータとのやりとりをするDataStoreオブジェクトの発行等アプリのマネージャーのように働きます。
 
 ###メソッド一覧
@@ -21,7 +21,7 @@ MilkCocoaのインスタンスを作ることで、コネクションを確立�
 ####引数
 >#####new MilkCocoa(host,callback)
 >######host
->MilkCocoaのデータストアのホストへのURLをStrigとして渡します。ホストサーバーへのURLはhttps://app-id.mlkcca.com となっており、app-idはそれぞれのアプリに固有のIDで、アプリケーションの作成の時に取得できます。app_idの取得やサインアップに関してはgetting startedを御覧ください。
+>MilkCocoaのデータストアのホストへのURLをStrigとして渡します。ホストサーバーへのURLはhttps://app-id.mlkcca.com となっており、app-idはそれぞれのアプリに固有のIDで、アプリケーションの作成の時に取得できます。
 >######callback
 >任意でcallback関数を設定することができます。接続が確立されたときに呼ばれます。
 >callbackに引数はありません。
@@ -126,6 +126,8 @@ milkcocoa.login(mail, password);
 var my_id;
 milkcocoa.anonymouse(function(data){
 	my_id = data.id;	
+	//コールバックが呼ばれた時点で匿名ユーザーでのログインが完了します。
+	//loginメソッドを呼ぶ必要はありません。
 });
 ```
 ***
@@ -137,7 +139,7 @@ DataStoreオブジェクトを取得します。このDataStoreオブジェク�
 ####引数
 >#####dataStore(path)
 >######path
->データストアへのパスを指定できます。/を用いてrootのデータストアからディレクトリのようにデータストアを指定することができます。現時点では存在していないパスへのデータストアオブジェクトも作成が可能であり、データストアにデータを保存することでそのデータストアへのパスが作成されます。
+>データストアへのパスを指定できます。/を用いてrootからディレクトリのようにデータストアを指定することができます。現時点では存在していないパスへのデータストアオブジェクトも作成が可能であり、データストアにデータを保存することでそのデータストアへのパスが作成されます。
 
 ####戻り値
 >指定したパスへのDataStoreオブジェクトを返します。
@@ -152,7 +154,7 @@ var messageDataStore = milkcocoa.dataStore("chat/message");
 var root = milkcocoa.dataStore("/");
 root = milkcocoa.dataStore("");
 
-//DataStoreのchildを使用することで、chat/Messageへこのようにアクセスすることもできます。
+//DataStoreのchildメソッドを使用することで、chat/Messageへこのようにアクセスすることもできます。
 var messageDataStore = root.child("chat").child("message");
 ```
 ***
