@@ -198,9 +198,6 @@ milkcocoa.getCurrentUser(function(data){
 	milkcocoa.dataStore('users').query({ user_id:id }).done(function(data){user_data = data.user_data;});
 	//'users'の中からuser_idがログイン中のユーザーidと一致するデータを取得しています。
 });
-
-
-
 ```
 ***
 
@@ -250,7 +247,6 @@ milkcocoa.login(function(err,data){
 		loginData.option = data.option;	
 	}
 });
-
 ```
 ***
 
@@ -283,7 +279,6 @@ milkcocoa.logout();
 //ログアウトを行い正規ユーザーでログインしなおします。
 milkcocoa.login(email, password);
 milkcocoa.logout();
-
 ```
 ***
 
@@ -391,7 +386,6 @@ milkcocoa.dataStore("users/basicDatat/" + user_name ).get(function(data){
 ```javascript
 
 var path = dataStore.getPath();
-
 ```
 ***
 
@@ -411,7 +405,6 @@ detaStoreに登録されたイベントを解除します。
 
 dataStore.off('send');
 //dataStore.on()で監視を始めた特定のデータストアへのイベントを解除することが出来ます。
-
 ```
 ***
 
@@ -514,7 +507,6 @@ var parent = dataStore.parent();
 dataStore.parent().on("push",function(data){
 	addNewData(data.value, data.id);	
 });
-
 ```
 ***
 
@@ -581,7 +573,6 @@ var premium_user;
 
 milkcocoa.dataStore('user').query({status:basic}).done(function(data){basic_user = data;});
 milkcocoa.dataStore('user').query({status:premium}).done(function(data){premium_user = data;});
-
 ```
 ***
 
@@ -625,7 +616,6 @@ dataStore.query().done(function(data){
 //rootへのデータストアには以下のどちらの方法でもアクセスできます。
 var root = milkcocoa.dataStore('/');
 root = anyDataStore.root();
-
 ```
 ***
 
@@ -655,7 +645,6 @@ dataStore.query().limit(1).done(function(data){
 //独自idをもったデータの追加の例です。
 var myID = 'hogehoge';
 dataStore.child(myID).set(newData);
-
 ```
 ***
 
@@ -682,7 +671,6 @@ currentPosition = {
 //現在dataStoreのsendイベントを監視しているユーザにデータを送ることが出来ます。
 //ただし、データストアにデータは保存されません。
 dataStore.send(currentPosition);
-
 ```
 ***
 
@@ -721,7 +709,6 @@ Queryオブジェクトを発行したDataStore以下にあるidをもつデー�
 
 //データが取得された際にdoneに渡したコールバックが呼ばれます。
 dataStore.query().done(function(data){ makeList(data);});
-
 ```
 ***
 
@@ -790,6 +777,5 @@ milkcocoa.dataStore('user').query().skip(1).done(function(data){ mydata = data;}
 var nameList;
 //名前を昇順で取得しています。
 dataStore.child('users').query().sort('name','desc').done(function(data){nameList = data});
-
 ```
 ***
