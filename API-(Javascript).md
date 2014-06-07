@@ -690,7 +690,7 @@ dataStore.send(currentPosition);
 ## Query
 Queryオブジェクトはデータを取得するメソッドです。
 Queryオブジェクトを発行したDataStore以下にあるidをもつデータストアを取得することが出来ます。
-メソッドチェーンを使用することで細かく取得条件を絞ることが出来、通信のパフォーマンスを上げることが出来ます。
+メソッドチェーンを使用することで細かく取得条件を指定し、doneというメソッドを使用することデータの取得を行います。
 
 ###メソッド一覧
 
@@ -719,7 +719,7 @@ Queryオブジェクトを発行したDataStore以下にあるidをもつデー�
 #### 使い方
 ```javascript
 
-//データが取得された際にdoneのコールバックが呼ばれます。
+//データが取得された際にdoneに渡したコールバックが呼ばれます。
 dataStore.query().done(function(data){ makeList(data);});
 
 ```
@@ -747,12 +747,12 @@ milkcocoa.dataStore('message').query().limit(30).done(function(data){ makeList(d
 
 
 ### skip()
-指定した条件を元にデータを読み飛ばす条件を追加するメソッドです。
+指定した場所のデータを読み飛ばす条件を追加するメソッドです。
 
 #### 引数
 >##### skip(index)
 >###### index 
->スキップする要素の番号を指定します。
+>データの取得の際、index番目のオブジェクトがスキップされます。
 
 #### 戻り値
 >条件が追加されたQueryオブジェクトを返します。
@@ -762,13 +762,11 @@ milkcocoa.dataStore('message').query().limit(30).done(function(data){ makeList(d
 var mydata;
 milkcocoa.dataStore('user').query().skip(1).done(function(data){ mydata = data;});
 //最初の要素を読み飛ばします。
-
-
 ```
 ***
 
 ### sort()
-指定した要素でデータを降順にソートする条件を追加するメソッドです。
+指定した要素でデータをソートする条件を追加するメソッドです。
 
 >##### sort(attribute, mode)
 >###### attribute 
