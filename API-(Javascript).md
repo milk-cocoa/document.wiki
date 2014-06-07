@@ -6,8 +6,7 @@ MilkCocoaオブジェクトは、コネクションの確立、ユーザーの�
 
 | メソッド          | 詳細                                                                            |
 |:------------------|:--------------------------------------------------------------------------------|
-| new Milkcocoa()   | データストアへの接続を確立し、通信に使うMilkCocoaのインスタンス取得します。     |
-| auth()            | データストアにアクセスする権限を設定します                                      |
+| new MilkCocoa()   | データストアへの接続を確立し、通信に使うMilkCocoaのインスタンス取得します。     |
 | addAccount()      | 新しいログインアカウントを作成します。                                          |
 | anonymous()       | 固定アカウントを必要としない匿名ユーザーでのログイン処理を行います。            |
 | dataStore()       | データストアとの通信を行うDataStoreオブジェクトを取得します。                   |
@@ -25,6 +24,7 @@ MilkCocoaのインスタンスを作ることで、コネクションを確立�
 >MilkCocoaのデータストアのホストへのURLをStrigとして渡します。ホストサーバーへのURLはhttps://app-id.mlkcca.com となっており、app-idはそれぞれのアプリに固有のIDで、アプリケーションの作成の時に取得できます。app_idの取得やサインアップに関してはgetting startedを御覧ください。
 >######callback
 >任意でcallback関数を設定することができます。接続が確立されたときに呼ばれます。
+>callbackに引数はありません。
 
 ####戻り値
 正しいAppIDを渡した場合、戻り値としてホストとの通信が確立しているMilkCocoaのインスタンスを取得することができます。このインスタンスを使ってデータストアとの通信やログイン機能を使うことができます。
@@ -36,7 +36,7 @@ milkcocoa = new MilkCocoa('https://app-id.mlkcocoa.com');
 
 //このようにコールバックを指定することが出来ます。
 milkcocoa = new MilkCocoa('https://app-id.mlkcocoa.com',function(){
-	start.your.app();
+	start_your_app();
 });
 ```
 ***
@@ -64,7 +64,7 @@ milkcocoa = new MilkCocoa('https://app-id.mlkcocoa.com',function(){
 >>|1            |無効な書式のメールアドレスです。             |
 >>|2            |既に追加されているメールアドレスです。       |
 >>###### user 
->>アカウントの追加に成功した場合にユーザーの情報をObject形式で渡されます。
+>>アカウントの追加に成功した場合にユーザーの情報がObject形式で渡されます。
 >>失敗した場合はnullが渡されます。
 >>ユーザー情報には以下のプロパティが登録されています。
 >>
@@ -84,7 +84,9 @@ var email = "mail@example.jp"
 var password = "mybirthday"
 
 milkcocoa.addAccount(email, password);
+//アカウントを作成すると、ユーザ固有のidをもつことが出来きます。
 milkcocoa.login(mail, password);
+//以降ログインに成功すると、ユーザ固有のidを取得することが出来るようになります。
 
 ```
 ***
@@ -98,6 +100,7 @@ milkcocoa.login(mail, password);
 >コールバック関数を渡すことが出来ます。
 >>###### error
 >>アカウント追加に関するエラーを数値で渡します。
+>>匿名ログインに関して現時点ではフロントエンド側が関与するエラーは存在しません。
 >>
 >>| エラー番号  | 概要                                        |
 >>|:------------|:--------------------------------------------|
@@ -124,7 +127,6 @@ var my_id;
 milkcocoa.anonymouse(function(data){
 	my_id = data.id;	
 });
-
 ```
 ***
 
@@ -135,7 +137,7 @@ DataStoreオブジェクトを取得します。このDataStoreオブジェク�
 ####引数
 >#####dataStore(path)
 >######path
->データストアへのパスを指定できます。/を用いてrootのデータストアから相対的にデータストアを指定することができます。現時点では存在していないパスへのデータストアオブジェクトも作成が可能であり、データストアにデータを保存することでそのデータストアへのパスが作成されます。
+>データストアへのパスを指定できます。/を用いてrootのデータストアからディレクトリのようにデータストアを指定することができます。現時点では存在していないパスへのデータストアオブジェクトも作成が可能であり、データストアにデータを保存することでそのデータストアへのパスが作成されます。
 
 ####戻り値
 >指定したパスへのDataStoreオブジェクトを返します。
@@ -148,8 +150,7 @@ var messageDataStore = milkcocoa.dataStore("chat/message");
 
 //rootへのパスはこのように取得することができます
 var root = milkcocoa.dataStore("/");
-var root2 = milkcocoa.dataStore("");
-var this_should_be_true = root.getPath() == root2.getPath(); //"/"と""どちらでもrootへのアクセスが可能です。
+root = milkcocoa.dataStore("");
 
 //DataStoreのchildを使用することで、chat/Messageへこのようにアクセスすることもできます。
 var messageDataStore = root.child("chat").child("message");
@@ -188,10 +189,15 @@ var messageDataStore = root.child("chat").child("message");
 ```javascript
 
 var id;
+var user_data;
 
 milkcocoa.getCurrentUser(function(data){
 	id = data.id;	
+	milkcocoa.dataStore('users').query({ user_id:id }).done(function(data){user_data = data.user_data;});
+	//'users'の中からuser_dataがユーザーidであるデータスアを取得しています。
 });
+
+
 
 ```
 ***
@@ -250,30 +256,17 @@ milkcocoa.login(function(err,data){
 ユーザーのログアウト処理を行うメソッドです。
 
 #### 引数
->##### login(callback)
->###### callback(error, user)
+>##### logout(callback)
+>###### callback(error)
 >コールバック関数を渡すことが出来ます。
 >>###### error
 >>ログインに関するエラーを数値で渡します。
+>>ログアウトに関して現時点ではフロントエンド側が関与するエラーは存在しません。
 >>
 >>| エラー番号  | 概要                                              |
 >>|:------------|:--------------------------------------------------|
 >>|null         |ログインが正常に終了しました。                     |
->>|1            |メールアドレスのフォーマットが無効です。           |
->>|2            |無効なパスワードです。                             |
 >>
->>###### user 
->>ログインに成功した場合にユーザーの情報をObject形式で渡されます。
->>失敗した場合はnullが渡されます。
->>ユーザー情報には以下のプロパティが登録されています。
->>
->>| プロパティ  | 値                                                                                               |
->>|:------------|:-------------------------------------------------------------------------------------------------|
->>| id          |ユーザー固有の24文字のid                                                                          |
->>| email          |ユーザーのemailアドレス                                                                        |
->>| option          |任意のオプション。特に指定してなかった場合は空のオブジェクトが帰ってきます。                  |
->>
-
 
 #### 戻り値
 >戻り値はありません。
@@ -285,13 +278,12 @@ milkcocoa.login(function(err,data){
 milkcocoa.anonymous();
 milkcocoa.logout();
 
-//他の正規ユーザーでログインしなおします。
+//ログアウトを行い他の正規ユーザーでログインしなおします。
 milkcocoa.login(email, password);
 milkcocoa.logout();
 
 ```
 ***
-
 
 ## DataStore
 
@@ -300,13 +292,13 @@ milkcocoa.logout();
 | メソッド          | 詳細                                                                              |
 |:------------------|:----------------------------------------------------------------------------------|
 | child()           | 子へのパスを指定することで新しいデータストアを取得できます。                      |
-| get()             | IDを渡すことで子をひとつだけ取得することができます。                              |
+| get()             | IDを渡すことで特定のデータストアを取得することができます。                              |
 | getPath()         | データストアへのパスをStringとして取得できます。                                  |
 | off()             | データストアへのイベントを削除します。                                            |
 | on()              | データストアへのイベントを登録します。                                            |
 | parent()          | データストアへの親であるパスをStringとして取得します。                            |
 | push()            | データストアに新しくデータを追加します。                                          |
-| query()           | データストアからデータを取得します。                                              |
+| query()           | データストアからデータをまとめて取得します。                                              |
 | remove()          | データストアからデータを削除します。                                              |
 | root()            | データストアへのルートへのパスをStringとして取得できます                          |   
 | set()             | データストアのデータを変更します。                                                |
@@ -413,6 +405,9 @@ detaStoreに登録されたイベントを解除します。
 #### 使い方
 ```javascript
 
+dataStore.off('send');
+//dataStore.on()で監視を始めた特定のデータストアへのイベントを解除することが出来ます。
+
 ```
 ***
 
@@ -485,8 +480,12 @@ dataStore.on("remove", function(data){
 //自分自身によるデータのプッシュ等もコールバックが呼ばれます。
 dataStore.child("hoge").push(someData);
 
-//またこのように子に対するpushも監視の対象でコールバックが実行されます。
+//またこのように子に対するイベントも監視の対象でコールバックが実行されます。
 dataStore.child("hoge").push(someData);
+
+//pushやset,remove自体にコールバックを設定し、なおかつデータストアのイベントを監視している場合
+//どちらのコールバックも呼ばれますので気をつけてください。
+dataStore.child("hoge").push(someData,function(data){addNewData(data)});
 
 ```
 ***
@@ -504,7 +503,10 @@ dataStore.child("hoge").push(someData);
 #### 使い方
 ```javascript
 
-//このように親にイベント監視を行われることも出来ます。
+var parent = dataStore.parent();
+//親のデータストアを取得します。
+
+//このように親にイベント監視を行うことも出来ます。
 dataStore.parent().on("push",function(data){
 	addNewData(data.value, data.id);	
 });
@@ -692,32 +694,10 @@ Queryオブジェクトを発行したDataStore以下にあるidをもつデー�
 
 |メソッド           |詳細                                                                               |
 |:------------------|:----------------------------------------------------------------------------------|
-| desort()          | 指定した要素で昇順にソートします。                                           |
 | done()            | データストアからデータの取得を行います。                      |
 | limit()           | 取得件数に制限をかけます。                                            |
 | skip()            | 読み飛ばすデータを指定します。                              |
-| sort()            | 指定した要素でデータを降順にソートします。                                  |
-***
-
-### desort()
-指定した条件でデータを昇順にソートする条件を追加するメソッドです。
-
-#### 引数
->##### desort(attribute)
->###### attribute 
->ソートに使用するプロパティをstringで指定します。
-
-#### 戻り値
->条件が追加されたQueryオブジェクトを返します。
-
-#### 使い方
-```javascript
-
-var nameList;
-//名前を昇順で取得しています。
-dataStore.child('users').query().desort('name').done(function(data){nameList = data});
-
-```
+| seort()            | 指定した要素でデータを降順にソートします。                                  |
 ***
 
 ### done()
@@ -788,10 +768,18 @@ milkcocoa.dataStore('user').query().skip(1).done(function(data){ mydata = data;}
 ### sort()
 指定した要素でデータを降順にソートする条件を追加するメソッドです。
 
-#### 引数
->##### sort(attribute)
+>##### sort(attribute, mode)
 >###### attribute 
->ソートする条件をオブジェクト形式で渡します。
+>ソートに使用するプロパティをstringで指定します。
+>######  mode
+>ソートの昇順、降順を指定します。
+>
+>| タイプ  | 概要                                        |
+>|:--------|:--------------------------------------------|
+>>|"asc"       |昇順でソートします。|
+>|"desc"|降順でソートします。|
+>
+>
 
 #### 戻り値
 >条件が追加されたQueryオブジェクトを返します。
@@ -800,8 +788,8 @@ milkcocoa.dataStore('user').query().skip(1).done(function(data){ mydata = data;}
 ```javascript
 
 var nameList;
-//名前を降順で取得しています。
-dataStore.child('users').query().desort('name').done(function(data){nameList = data});
+//名前を昇順で取得しています。
+dataStore.child('users').query().sort('name','desc').done(function(data){nameList = data});
 
 ```
 ***
