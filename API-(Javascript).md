@@ -596,7 +596,6 @@ dataStore.query().done(function(data){
 		dataStore.remove(value.id);
 	});
 });
-
 ```
 ***
 
