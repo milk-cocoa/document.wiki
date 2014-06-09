@@ -85,7 +85,7 @@ var password = "mybirthday"
 
 milkcocoa.addAccount(email, password);
 //アカウントを作成すると、ユーザ固有のidをもつことが出来きます。
-milkcocoa.login(mail, password);
+milkcocoa.login(email, password);
 //以降ログインに成功すると、ユーザ固有のidを取得することが出来るようになります。
 
 ```
