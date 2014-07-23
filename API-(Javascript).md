@@ -754,9 +754,7 @@ milkcocoa.dataStore('user').query().skip(1).done(function(data){ mydata = data;}
 ### sort()
 指定した要素でデータをソートする条件を追加するメソッドです。
 
->##### sort(attribute, mode)
->###### attribute 
->ソートに使用するプロパティをstringで指定します。
+>##### sort(mode)
 >######  mode
 >ソートの昇順、降順を指定します。
 >
