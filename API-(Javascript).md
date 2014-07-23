@@ -205,7 +205,11 @@ milkcocoa.getCurrentUser(function(data){
 ユーザーのログイン処理を行うメソッドです。
 
 #### 引数
->##### login(callback)
+>##### login(email, password, callback)
+>###### email 
+>ログインに使用するemailアドレスを文字列で渡します。 
+>###### password 
+>ログインに使用するパスワードを文字列で渡します。
 >###### callback(error, user)
 >コールバック関数を渡すことが出来ます。
 >>###### error
@@ -773,6 +777,6 @@ milkcocoa.dataStore('user').query().skip(1).done(function(data){ mydata = data;}
 
 var nameList;
 //名前を昇順で取得しています。
-dataStore.child('users').query().sort('name','desc').done(function(data){nameList = data});
+dataStore.child('users').query().sort('desc').done(function(data){nameList = data});
 ```
 ***
