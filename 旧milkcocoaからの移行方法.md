@@ -27,7 +27,7 @@ milkcocoa.dataStore("path").query({}).limit(10).done(function(elems) {
 
 ```
 var milkcocoa = new MilkCocoa("https://{appid}.mlkcca.com");
-milkcocoa.dataStore("path").stream({}).size(10).next(function(err, elems) {
+milkcocoa.dataStore("path").stream().size(10).next(function(err, elems) {
  console.log(elems);
 });
 ```
