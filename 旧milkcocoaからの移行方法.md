@@ -14,6 +14,8 @@ JavaScript SDKでの旧milkcocoaからの移行方法を示します。
 
 ## Query
 
+query機能は廃止されます。かわりにstreamを利用してください。streamではデータを降順または昇順に任意の数ずつ取得することが出来ます。
+
 ### 旧milkcocoa
 
 ```
