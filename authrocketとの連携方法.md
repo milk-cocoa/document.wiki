@@ -1,6 +1,6 @@
 認証機能の実装には[authrocket](https://authrocket.com/)を使用してください。
 
-* 設定タブにてPassphraseのrevokeをしてください。authrocketのrealmsでJWT (JSON web tokens)-JWT secretの項目にてpassphraseを登録してください。
+* milkcocoaの管理画面を開いてください。設定タブにてPassphraseのrevokeをしてください。authrocketのrealmsでJWT (JSON web tokens)-JWT secretの項目にてpassphraseを登録してください。
 * Auth Providersの設定にて、"Enable hosted and authrocket.js logins"と"Enable hosted and authrocket.js signups"にチェックを入れてください。
 * Connected Appsにてアプリケーションを作ってください。
 
