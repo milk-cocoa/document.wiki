@@ -8,6 +8,7 @@ milkcocoaのドキュメント
 * [Web](https://github.com/milk-cocoa/document/wiki/Tutorial-(Web))
 * [Android](https://github.com/milk-cocoa/document/wiki/Tutorial-(Android))
 * iOS
+* [authrocketとの連携方法](https://github.com/milk-cocoa/document/wiki/authrocketとの連携方法)
 
 ###[管理画面](https://github.com/milk-cocoa/document/wiki/%E7%AE%A1%E7%90%86%E7%94%BB%E9%9D%A2)
 
