@@ -1,5 +1,8 @@
 認証機能の実装には[authrocket](https://authrocket.com/)を使用してください。
-realmsでJWT (JSON web tokens)-JWT secretの項目にてpassphraseを登録してください。
+
+・設定タブにてPassphraseのrevokeをしてください。authrocketのrealmsでJWT (JSON web tokens)-JWT secretの項目にてpassphraseを登録してください。
+・Auth Providersの設定にて、"Enable hosted and authrocket.js logins"と"Enable hosted and authrocket.js signups"にチェックを入れてください。
+・Connected Appsにてアプリケーションを作ってください。
 
 ```
             $("#login").click(function() {
