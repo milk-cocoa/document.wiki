@@ -58,24 +58,24 @@ function post() {
 以下のコードを打ち込んでチャットアプリケーションを開いてみましょう。データが取得されるようになったのがわかりますね。
 ```Javascript
 //4."message"データストアからメッセージを取ってくる
-chatDataStore.query({}).limit(30).sort("date").done(function(data) {
+chatDataStore.stream({}).size(20).sort("desc").next(function(err, data) {
 	for(var i=0;i < data.length;i++) {
 		renderMessage(data[i]);
 		//renderMessageは{massage:内容,date:日付}が含まれるオブジェクトを渡すとdomに新しくメッセージを追加するメソッドです。
 	}
 });
 ```
-データストアからのデータの取得はQueryオブジェクトを用いて行います。
-QueryオブジェクトはDataStoreのメソッドであるquery関数で取得することができ、Queryオブジェクトを用いて柔軟なデータの取得を行えます。例えば、今つくっているチャットアプリケーションのデータの取得を30件までに抑えたいときはこう書くことができます。
+データストアからのデータの取得はStreamオブジェクトを用いて行います。
+StreamオブジェクトはDataStoreのメソッドであるstream関数で取得することができ、Streamオブジェクトを用いて柔軟なデータの取得を行えます。例えば、今つくっているチャットアプリケーションのデータの取得を30件までに抑えたいときはこう書くことができます。
 ```Javascript
-chatDataStore.query({}).limit(30).done(callback_function);
+chatDataStore.stream().size(30).next(callback_function);
 ```
 Queryオブジェクトのデータの条件を指定する関数はいずれも自身への参照を返すため、検索条件を好きなように追加することができます。
 ```Javascript
-var newQuery = chatDataStore.query({});
-newQuery.limit(30).skip("chocolate").skip("cake"); //このように好きなように条件を追加していくことができます。
-newQuery.sort("date"); //もちろん必要に応じて追加していくこともできます。
-newQuery.done(callback);//doneを呼ぶことでデータの取得を行います。
+var newStream = chatDataStore.stream();
+newStream.size(30);
+newStream.sort("desc"); //もちろん必要に応じて追加していくこともできます。
+newStream.next(callback);//doneを呼ぶことでデータの取得を行います。
 ```
 
 ###リアルタイムで更新を反映する
