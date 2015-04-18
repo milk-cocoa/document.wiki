@@ -195,7 +195,7 @@ var user_data;
 
 milkcocoa.getCurrentUser(function(data){
 	id = data.id;	
-	milkcocoa.dataStore('users').query({ user_id:id }).done(function(data){user_data = data.user_data;});
+	milkcocoa.dataStore('users').stream({ user_id:id }).next(function(err, data){user_data = data.user_data;});
 	//'users'の中からuser_idがログイン中のユーザーidと一致するデータを取得しています。
 });
 ```
@@ -301,7 +301,7 @@ DataStoreはデータのやり取りを行うオブジェクトです。MilkCoco
 | on()              | データストアへのイベントを登録します。                                            |
 | parent()          | データストアへの親であるパスをStringとして取得します。                            |
 | push()            | データストアに新しくデータを追加します。                                          |
-| query()           | データストアからデータをまとめて取得します。                                              |
+| stream()           | データストアからデータをまとめて取得します。                                              |
 | remove()          | データストアからデータを削除します。                                              |
 | root()            | データストアへのルートへのパスをStringとして取得できます                          |   
 | set()             | データストアのデータを変更します。                                                |
@@ -544,39 +544,30 @@ chatDataStore.push(data);
 ```
 ***
 
-### query()
-データストアからデータを取得するオブジェクトである、Queryオブジェクトを取得するメソッドです。
+### stream()
+データストアからデータを取得するオブジェクトである、Streamオブジェクトを取得するメソッドです。
 
 #### 引数
->##### query(condition)
->###### condition 
->取得するデータの条件をオブジェクトを用いて設定することができます。
+>##### stream()
 
 #### 戻り値
->データの取得を行えるQueryオブジェクトを返します。Queryオブジェクトに関してはこちらを御覧ください。
+>データの取得を行えるStreamオブジェクトを返します。Streamオブジェクトに関してはこちらを御覧ください。
 
 #### 使い方
 ```javascript
 
 
 var dataStore = milkcocoa('chatData/messages');
-var query = dataStore.query();
+var stream = dataStore.stream();
 //このように取得したオブジェクトを用いてデータの取得を行います。
-query.limit(30);
-query.done(function(data){
+stream.size(30);
+stream.next(function(data){
 	makeList(data);		
 });
 
 //上記のデータの取得はメソッドチェーンを使用することでより簡潔に書くことが出来ます。
-milkcocoa.dataStore('chatData/messages').query().limit(30).done(function(data){ makeList(data);});
+milkcocoa.dataStore('chatData/messages').stream().size(30).next(function(data){ makeList(data);});
 
-//オブジェクトを用いて検索条件を指定することもできます。
-//この例だとuserのstatusというプロパティで取得の条件を指定しています。
-var basic_user;
-var premium_user;
-
-milkcocoa.dataStore('user').query({status:basic}).done(function(data){basic_user = data;});
-milkcocoa.dataStore('user').query({status:premium}).done(function(data){premium_user = data;});
 ```
 ***
 
@@ -678,28 +669,29 @@ dataStore.send(currentPosition);
 ***
 
 
-## Query
-Queryオブジェクトはデータを取得するメソッドです。
-Queryオブジェクトを発行したDataStore以下にあるidをもつデータストアを取得することが出来ます。
-メソッドチェーンを使用することで細かく取得条件を指定し、doneというメソッドを使用することデータの取得を行います。
+## Stream
+Streamオブジェクトはデータを取得するメソッドです。
+Streamオブジェクトを発行したDataStore以下にあるidをもつデータストアを取得することが出来ます。
+メソッドチェーンを使用することで細かく取得条件を指定し、nextというメソッドを使用することデータの取得を行います。
 
 ###メソッド一覧
 
 |メソッド           |詳細                                                                               |
 |:------------------|:----------------------------------------------------------------------------------|
-| done()            | データストアからデータの取得を行います。                      |
-| limit()           | 取得件数に制限をかけます。                                            |
-| skip()            | 読み飛ばすデータを指定します。                              |
-| sort()            | 指定した要素でデータを降順にソートします。                                  |
+| next()            | データストアからデータの取得を行います。                      |
+| size()           | 取得件数を決めます。                                            |
+| sort()            | データのソート順を指定します。                                  |
 ***
 
-### done()
+### next()
 データの取得を開始するメソッドです。追加された検索条件を元にデータストアからデータを取得し、指定したコールバック関数に渡すことが出来ます。
 
 #### 引数
 >##### done(callback)
->###### callback(data)
+>###### callback(err, data)
 >データの取得が完了した際に呼ばれるコールバックを指定します。コールバックの引数に取得したデータを含むオブジェクトが渡されます。
+>>###### err
+>>エラー情報。
 >>###### data
 >>データを配列形式で取得することが出来ます。
 
@@ -711,47 +703,27 @@ Queryオブジェクトを発行したDataStore以下にあるidをもつデー�
 ```javascript
 
 //データが取得された際にdoneに渡したコールバックが呼ばれます。
-dataStore.query().done(function(data){ makeList(data);});
+dataStore.stream().next(function(data){ makeList(data);});
 ```
 ***
 
-### limit()
+### size()
 データの取得数の制限を追加するメソッドです。
 
 #### 引数
->##### limit(number)
+>##### size(number)
 >###### number 
 >制限する数を指定します。
 
 #### 戻り値
->条件が追加されたQueryオブジェクトを返します。
+>条件が追加されたStreamオブジェクトを返します。
 
 #### 使い方
 ```javascript
 
-milkcocoa.dataStore('message').query().limit(30).done(function(data){ makeList(data);});
+milkcocoa.dataStore('message').stream().size(30).next(function(data){ makeList(data);});
 //最新30件のメッセージを取得します。
 
-```
-***
-
-
-### skip()
-指定した場所のデータを読み飛ばす条件を追加するメソッドです。
-
-#### 引数
->##### skip(index)
->###### index 
->データの取得の際、index番目のオブジェクトがスキップされます。
-
-#### 戻り値
->条件が追加されたQueryオブジェクトを返します。
-
-#### 使い方
-```javascript
-var mydata;
-milkcocoa.dataStore('user').query().skip(1).done(function(data){ mydata = data;});
-//最初の要素を読み飛ばします。
 ```
 ***
 
