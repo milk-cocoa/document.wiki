@@ -4,6 +4,8 @@ JavaScript SDKでの旧milkcocoaからの移行方法を示します。
 
 ## スクリプトタグ
 
+スクリプトタグが変更になります。
+
 ### 旧milkcocoa
 
     <script"src="http://cdn.mlkcca.com/v0.2.x/milkcocoa.js"></script>
