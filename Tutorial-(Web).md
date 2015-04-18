@@ -25,7 +25,7 @@ milkcocoaとのコネクションを確立します。
 追加したデータを読むには、query関数を使います。データを一つだけ取ってくるには、get関数を使用します。
 
     //クエリをかける。
-    messageDataStore.query({}).done(function(message){});
+    messageDataStore.stream().next(function(message){});
     //データを一つとってくる。
     messageDataStore.child('messageid').get(function(message){});
 
@@ -38,4 +38,4 @@ on関数で、イベントの監視をします。登録したコールバック
 ###複雑なクエリ
 
     //titleでソートして、５個だけとってくる。
-    messageDataStore.query({}).sort("title").limit(5).done(function(message){});
+    messageDataStore.stream().sort("title").size(5).next(function(message){});
