@@ -15,7 +15,7 @@ JavaScript SDKでの旧milkcocoaからの移行方法を示します。
 
 ### cocoabox
 
-    <script"src="http://cdn.mlkcca.com/v2.0.0/dev/milkcocoa.js"></script>
+    <script"src="http://cdn.mlkcca.com/v2.0.0/milkcocoa.js"></script>
 
 ## Query
 
