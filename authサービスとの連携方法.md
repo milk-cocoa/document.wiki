@@ -1,3 +1,11 @@
+# auth0
+
+[サンプルコード](https://github.com/milk-cocoa/document/tree/master/examples/auth-auth0)
+
+auth0のダッシュボードのClient Secretにパスフレーズを貼付けます。
+
+# authrocket
+
 認証機能の実装には[authrocket](https://authrocket.com/)を使用してください。
 
 * milkcocoaの管理画面を開いてください。設定タブにてPassphraseのrevokeをしてください。authrocketのrealmsでJWT (JSON web tokens)-JWT secretの項目にてpassphraseを登録してください。
