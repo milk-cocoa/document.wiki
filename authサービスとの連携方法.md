@@ -1,17 +1,21 @@
 # auth0
 
-[サンプルコード](https://github.com/milk-cocoa/document/tree/master/examples/auth-auth0)
+[auth0](https://auth0.com/)に登録してください。
+アプリのダッシュボードのClient Secretにパスフレーズを貼付けます。
 
-auth0のダッシュボードのClient Secretにパスフレーズを貼付けます。
+[サンプルコード](https://github.com/milk-cocoa/document/tree/master/examples/auth-auth0)
 
 # authrocket
 
-認証機能の実装には[authrocket](https://authrocket.com/)を使用してください。
+[authrocket](https://authrocket.com/)に登録してください。
 
-* milkcocoaの管理画面を開いてください。設定タブにてPassphraseのrevokeをしてください。authrocketのrealmsでJWT (JSON web tokens)-JWT secretの項目にてpassphraseを登録してください。
+* milkcocoaの管理画面を開いてください。設定タブにてPassphraseのrevokeをしてください。authrocketのrealmsでJWT (JSON web tokens)-JWT secretの項目にてパスフレーズを登録してください。
 * authrocketのJWTについては[Login tokens](https://authrocket.com/docs/jwt_login_tokens)もご覧ください。
 * Auth Providersの設定にて、"Enable hosted and authrocket.js logins"と"Enable hosted and authrocket.js signups"にチェックを入れてください。
 * Connected Appsにてアプリケーションを作ってください。
+
+[サンプルコード](https://github.com/milk-cocoa/document/tree/master/examples/auth-authrocket)
+
 
 ```
             $("#login").click(function() {
