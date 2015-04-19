@@ -42,6 +42,6 @@ milkcocoa.dataStore("path").stream().size(10).next(function(err, elems) {
 ## アカウント周りの変更点
 
 旧milkcocoaでのaddAccount関数とlogin関数は廃止されました。今後は[authrocket](https://authrocket.com/)と連携することでアカウント機能を実現します。新バージョンではgetCurrentUser関数とlogout関数を引き継ぎます。また新たにloginWithToken関数を追加しました。loginWithToken関数では、JWT(Json-Web-Token)を利用してログインを実現します。トークンにはuidというパラメータが必要です。authrocketのauthenticate関数によって得たトークンを利用して、milkcocoa.loginWithTokenを呼び出すことで認証機能を実現します。
-詳しくは[こちら](https://github.com/milk-cocoa/document/wiki/authrocket%E3%81%A8%E3%81%AE%E9%80%A3%E6%90%BA%E6%96%B9%E6%B3%95)にも書いて行きます。
+詳しくは[こちら](https://github.com/milk-cocoa/document/wiki/auth%E3%82%B5%E3%83%BC%E3%83%93%E3%82%B9%E3%81%A8%E3%81%AE%E9%80%A3%E6%90%BA%E6%96%B9%E6%B3%95)にも書いて行きます。
 
 以上です。今後ともよろしくお願い致します。
