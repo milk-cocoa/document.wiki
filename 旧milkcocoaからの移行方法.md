@@ -13,7 +13,7 @@ JavaScript SDKでの旧milkcocoaからの移行方法を示します。
 
     <script"src="http://cdn.mlkcca.com/v0.2.x/milkcocoa.js"></script>
 
-### cocoabox
+### 新バージョン
 
     <script"src="http://cdn.mlkcca.com/v2.0.0/milkcocoa.js"></script>
 
@@ -30,7 +30,7 @@ milkcocoa.dataStore("path").query({}).limit(10).done(function(elems) {
 });
 ```
 
-### cocoabox
+### 新バージョン
 
 ```
 var milkcocoa = new MilkCocoa("https://{appid}.mlkcca.com");
@@ -39,6 +39,6 @@ milkcocoa.dataStore("path").stream().size(10).next(function(err, elems) {
 });
 ```
 
-## アカウント周り
+## アカウント周りの変更点
 
 旧milkcocoaでのaddAccount関数とlogin関数は廃止されました。今後は[authrocket](https://authrocket.com/)と連携することでアカウント機能を実現します。cocoaboxではgetCurrentUser関数とlogout関数を引き継ぎます。また新たにloginWithToken関数を追加しました。loginWithToken関数では、JWT(Json-Web-Token)を利用してログインを実現します。トークンにはuidというパラメータが必要です。authrocketのauthenticate関数によって得たトークンを利用して、milkcocoa.loginWithTokenを呼び出してください。
